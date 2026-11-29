@@ -1,0 +1,723 @@
+@import "tailwindcss";
+
+/* ── Tokens ──────────────────────────────────────────────────────────────── */
+/* Daylight: rag paper and intaglio ink. */
+:root {
+  color-scheme: light;
+  --paper: #e6e9de;
+  --face: #f2f3ec;
+  --ink: #12302a;
+  --ink-2: #3e554f;
+  --ink-3: #536560;
+  --link: #3b2d8f;
+  --serial: #b0281f;
+  --figure: #0e6b4e;
+  --focus: #3b2d8f;
+  --rule: rgb(18 48 42 / 0.24);
+  --stub-bg: #12302a;
+  --stub-ink: #f2f3ec;
+  --rose-a: rgb(83 101 96 / 0.38);
+  --rose-b: rgb(59 45 143 / 0.34);
+  --rose-c: rgb(176 40 31 / 0.3);
+  --lift: 0 1px 0 rgb(18 48 42 / 0.12), 0 18px 40px -28px rgb(18 48 42 / 0.55);
+}
+
+/* Ultraviolet: the same sheet under a UV lamp. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    color-scheme: dark;
+    --paper: #0f0a1e;
+    --face: #18112e;
+    --ink: #eee9ff;
+    --ink-2: #b9aedf;
+    --ink-3: #8f84b8;
+    --link: #3fe6ff;
+    --serial: #ff5e7e;
+    --figure: #c6ff3a;
+    --focus: #c6ff3a;
+    --rule: rgb(185 174 223 / 0.22);
+    --stub-bg: #c6ff3a;
+    --stub-ink: #0f0a1e;
+    --rose-a: rgb(143 132 184 / 0.32);
+    --rose-b: rgb(63 230 255 / 0.24);
+    --rose-c: rgb(198 255 58 / 0.24);
+    --lift: 0 0 0 1px rgb(143 132 184 / 0.18);
+  }
+}
+
+:root[data-theme="uv"] {
+  color-scheme: dark;
+  --paper: #0f0a1e;
+  --face: #18112e;
+  --ink: #eee9ff;
+  --ink-2: #b9aedf;
+  --ink-3: #8f84b8;
+  --link: #3fe6ff;
+  --serial: #ff5e7e;
+  --figure: #c6ff3a;
+  --focus: #c6ff3a;
+  --rule: rgb(185 174 223 / 0.22);
+  --stub-bg: #c6ff3a;
+  --stub-ink: #0f0a1e;
+  --rose-a: rgb(143 132 184 / 0.32);
+  --rose-b: rgb(63 230 255 / 0.24);
+  --rose-c: rgb(198 255 58 / 0.24);
+  --lift: 0 0 0 1px rgb(143 132 184 / 0.18);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-face: var(--face);
+  --color-ink: var(--ink);
+  --color-link: var(--link);
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--link);
+    color: var(--paper);
+  }
+
+  html:not(.js) .js-only {
+    display: none;
+  }
+}
+
+/* ── Components ──────────────────────────────────────────────────────────── */
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    background: var(--face);
+    padding: 0.5rem 0.75rem;
+  }
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .lettering {
+    font-family: var(--font-sans);
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 0.78125rem; /* 12.5px */
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+
+  .mono-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .figure {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--figure);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Header */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 0.75rem;
+  }
+  .brand {
+    white-space: nowrap;
+    font-stretch: 125%;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.5rem 0;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ticket-button,
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.875rem;
+    border: 3px double var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-stretch: 125%;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .theme-toggle[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .sheet {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 0.5rem 1rem 4rem;
+  }
+
+  /* The note */
+  .note {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--face);
+    border: 1px solid var(--ink);
+    outline: 1px solid var(--rule);
+    outline-offset: 6px;
+    box-shadow: var(--lift);
+    overflow: hidden;
+  }
+  .note-body {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem 1.25rem 1.75rem;
+    min-width: 0;
+  }
+  .note h1 {
+    font-size: clamp(3.25rem, 11vw, 7.5rem);
+    letter-spacing: -0.015em;
+    line-height: 0.94;
+    margin: 0.75rem 0 1rem;
+  }
+  .lede {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 3vw, 2.125rem);
+    line-height: 1.22;
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+
+  /* Rosette: drawn once, then a very slow turn */
+  .rosette {
+    fill: none;
+    stroke-width: 0.6;
+  }
+  .rosette-ring-0 {
+    stroke: var(--rose-a);
+  }
+  .rosette-ring-1 {
+    stroke: var(--rose-b);
+  }
+  .rosette-ring-2 {
+    stroke: var(--rose-c);
+  }
+  .rosette use {
+    stroke-dasharray: 1;
+    animation: rosette-draw 1.8s ease-out both;
+  }
+  .note-rosette {
+    position: absolute;
+    width: 26rem;
+    right: -9rem;
+    top: -6rem;
+    pointer-events: none;
+    animation: rosette-turn 240s linear infinite;
+  }
+  @keyframes rosette-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes rosette-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* CV: a tear-off counterfoil */
+  .cv-stub {
+    background: var(--stub-bg);
+    color: var(--stub-ink);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+  .cv-stub-title {
+    font-stretch: 125%;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+  .cv-stub-detail {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .cv-stub--ticket {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 0.875rem 1rem 0.875rem 1.375rem;
+    -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) 0 0 / 100% 22px;
+    mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) 0 0 / 100% 22px;
+  }
+  .cv-stub--ticket .cv-stub-title {
+    font-size: 0.8125rem;
+  }
+  .cv-stub--ticket .cv-stub-detail {
+    grid-row: 2;
+  }
+  .cv-stub--ticket .cv-stub-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .cv-stub--ticket:hover {
+    transform: translateY(-2px);
+  }
+  .cv-stub--stub {
+    display: none;
+  }
+
+  /* Complalg, as a small filing */
+  .filing {
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.125rem;
+    border: 3px double var(--ink);
+    background: var(--face);
+    max-width: 46rem;
+  }
+  .filing-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--serial);
+  }
+  .filing-label::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    box-shadow: inset 0 0 0 2px var(--face), inset 0 0 0 4px currentColor;
+  }
+  .filing h2 {
+    font-size: 2.125rem;
+    margin: 0.25rem 0;
+  }
+  .filing-headline {
+    font-size: 1.125rem;
+    max-width: 40ch;
+  }
+  .proofs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .proofs li {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .proofs .figure {
+    font-size: 2rem;
+  }
+
+  .background {
+    margin-top: 1.75rem;
+    max-width: 46rem;
+  }
+  .background p {
+    margin-top: 0.5rem;
+  }
+  .background strong {
+    font-weight: 600;
+  }
+
+  /* Blocks under the note */
+  .block {
+    margin-top: 4rem;
+  }
+  .block > h2 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    margin-bottom: 1.25rem;
+  }
+  .writing-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .writing-card {
+    background: var(--face);
+    border-top: 3px double var(--ink);
+    padding: 1.25rem;
+    box-shadow: var(--lift);
+  }
+  .writing-card h3 {
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+  }
+  .writing-card h3 a {
+    color: var(--ink);
+  }
+  .writing-card p:last-child {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  /* Contact, as a postal cover */
+  .cover {
+    position: relative;
+    padding: 2.25rem 1.25rem;
+    background:
+      linear-gradient(var(--face), var(--face)) padding-box,
+      repeating-linear-gradient(
+          135deg,
+          var(--serial) 0 14px,
+          transparent 14px 22px,
+          var(--link) 22px 36px,
+          transparent 36px 44px
+        )
+        border-box;
+    border: 8px solid transparent;
+  }
+  .cover h2 {
+    font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+    max-width: 24ch;
+    margin-bottom: 1.5rem;
+  }
+  .addresses {
+    display: grid;
+    gap: 1rem;
+  }
+  .addresses dd {
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+  }
+  .addresses a {
+    display: inline-block;
+    padding: 0.25rem 0;
+  }
+
+  /* Imprint */
+  .imprint {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+    border-top: 3px double var(--rule);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  .imprint-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .imprint-meta a {
+    padding: 0.25rem 0;
+  }
+
+  /* Research note */
+  .note-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .note-masthead {
+    position: relative;
+    overflow: hidden;
+    background: var(--face);
+    border: 1px solid var(--ink);
+    padding: 1.75rem 1.25rem;
+  }
+  .note-masthead > :not(.masthead-rosette) {
+    position: relative;
+  }
+  .masthead-rosette {
+    position: absolute;
+    width: 22rem;
+    right: -8rem;
+    top: -6rem;
+    opacity: 0.8;
+  }
+  .note-masthead h1 {
+    font-size: clamp(2.125rem, 6vw, 4rem);
+    max-width: 18ch;
+    margin: 0.5rem 0;
+  }
+  .subtitle {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    color: var(--ink-2);
+    margin-bottom: 0.75rem;
+  }
+  .edition {
+    margin-top: 1rem;
+    border-left: 3px solid var(--serial);
+    padding-left: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .key-figures {
+    background: var(--face);
+    border-top: 3px double var(--ink);
+    padding: 1.25rem;
+    align-self: start;
+  }
+  .key-figures dl {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .key-figures .figure {
+    font-size: 1.875rem;
+  }
+  .key-figures dd {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    margin-top: 0.25rem;
+  }
+  .note-text {
+    max-width: 68ch;
+    min-width: 0;
+  }
+  .note-text p {
+    margin-bottom: 1.25rem;
+  }
+  .note-text .lede {
+    max-width: none;
+    font-size: 1.375rem;
+  }
+  .note-text h2 {
+    font-size: 1.875rem;
+    margin: 2.5rem 0 1rem;
+  }
+  .exhibit {
+    margin: 1.75rem 0;
+  }
+  /* Charts are printed on white, like exhibits in a research note. */
+  .exhibit img {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 0.5rem;
+  }
+  .exhibit figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .source {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .method ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .method li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* 404 */
+  .misprint {
+    padding-top: 4rem;
+    text-align: center;
+  }
+  .misprint .lettering {
+    display: inline-block;
+    transform: rotate(180deg);
+    font-size: 4rem;
+    color: var(--serial);
+  }
+  .misprint h1 {
+    font-size: 3.5rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .misprint ul {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* ── Wider screens ─────────────────────────────────────────────────────── */
+  @media (min-width: 40rem) {
+    .brand {
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+    }
+    .writing-list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .addresses {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .proofs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+    .proofs li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 56.25rem) {
+    .site-header,
+    .sheet,
+    .imprint {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+    .note {
+      grid-template-columns: minmax(0, 1fr) 9.5rem;
+    }
+    .note-body {
+      padding: 3rem 3.5rem;
+    }
+    .note-rosette {
+      width: 38rem;
+      right: 2rem;
+      top: -11rem;
+    }
+    .cv-stub--ticket {
+      display: none;
+    }
+    .cv-stub--stub {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-left: 2px dashed var(--face);
+    }
+    /* Perforation notches where the stub tears off */
+    .cv-stub--stub::before,
+    .cv-stub--stub::after {
+      content: "";
+      position: absolute;
+      left: -0.75rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: var(--paper);
+    }
+    .cv-stub--stub::before {
+      top: -0.75rem;
+    }
+    .cv-stub--stub::after {
+      bottom: -0.75rem;
+    }
+    .cv-stub--stub .cv-stub-title {
+      font-size: 0.875rem;
+    }
+    .cv-stub--stub:hover {
+      transform: translateX(0.375rem) rotate(0.4deg);
+    }
+    .filing h2 {
+      font-size: 2.5rem;
+    }
+    .cover {
+      padding: 3rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .note-page {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      column-gap: 3rem;
+    }
+    .note-masthead {
+      grid-column: 1 / -1;
+      padding: 3rem;
+    }
+    .key-figures {
+      position: sticky;
+      top: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rosette use,
+    .note-rosette {
+      animation: none;
+    }
+    .cv-stub {
+      transition: none;
+    }
+  }
+}

@@ -8,6 +8,8 @@ the fiscal-federalism research note and one essay. The full site follows.
 
 ## Run locally
 
+Needs Node 26, the version set under `engines` in `package.json`. Vercel builds with the same version.
+
 ```
 npm install
 npm run dev

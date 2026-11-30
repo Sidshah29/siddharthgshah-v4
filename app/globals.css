@@ -115,10 +115,12 @@
     background: var(--link);
     color: var(--paper);
   }
+}
 
-  html:not(.js) .js-only {
-    display: none;
-  }
+/* Controls that need JavaScript are removed without it. This rule sits outside every layer so
+   that no component style (display: inline-flex and the like) can bring them back. */
+html:not(.js) .js-only {
+  display: none;
 }
 
 /* ── Components ──────────────────────────────────────────────────────────── */
